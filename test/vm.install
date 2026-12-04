@@ -50,8 +50,7 @@ else
     mkdir /var/lib/cockpit-test-registry
     chcon -t container_file_t /var/lib/cockpit-test-registry/
     podman run -d --name ostree-registry -p 5000:5000 -v /var/lib/cockpit-test-registry/:/var/lib/registry localhost/test-registry
-    mv /etc/containers/registries.conf /etc/containers/registries.conf.orig
-    printf '[[registry]]\n  location = "localhost:5000"\n  insecure = true\n' > /etc/containers/registries.conf
+    printf '[[registry]]\n  location = "localhost:5000"\n  insecure = true\n' > /etc/containers/registries.conf.d/99-cockpit-registry.conf
     rpm-ostree compose container-encapsulate \
         --repo=/var/local-repo \
         --label ostree.bootable=true \
