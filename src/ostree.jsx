@@ -113,7 +113,7 @@ const set_update_status = debounce(1000, versions => {
 /**
  * Empty state for connecting and errors
  */
-const Curtain = ({ state, failure, message, reconnect }) => {
+const Curtain = ({ state, failure, message, reconnect, onReconnect }) => {
     if (state === 'silent')
         return null;
 
@@ -140,7 +140,7 @@ const Curtain = ({ state, failure, message, reconnect }) => {
             >
                 { message && <EmptyStateBody>{message}</EmptyStateBody> }
                 <EmptyStateFooter>
-                    { (state === 'failed' && reconnect) && <Button variant="primary">{ _("Reconnect") }</Button> }
+                    { (state === 'failed' && reconnect) && <Button variant="primary" onClick={onReconnect}>{ _("Reconnect") }</Button> }
                 </EmptyStateFooter>
             </EmptyState>
         </Page>
@@ -152,6 +152,7 @@ Curtain.propTypes = {
     failure: PropTypes.bool.isRequired,
     message: PropTypes.string,
     reconnect: PropTypes.bool,
+    onReconnect: PropTypes.func,
 };
 
 /**
@@ -729,60 +730,30 @@ class Application extends React.Component {
         this.checkForUpgrades = this.checkForUpgrades.bind(this);
 
         /* show "connecting" curtain if connecting to client takes longer than 1s */
-        let timeout;
-        timeout = window.setTimeout(() => {
-            this.setState({ curtain: { state: 'connecting', failure: false, message: null } });
-            timeout = null;
-        }, 1000);
+        this.connect_client = this.connect_client.bind(this);
+        this.check_empty = this.check_empty.bind(this);
+        this.show_failure = this.show_failure.bind(this);
 
-        const check_empty = () => {
-            window.clearTimeout(timeout);
-            timeout = null;
-            if (client.os_list && client.os_list.length === 0) {
-                this.setState({ curtain: { state: 'empty', failure: true, message: _("No OSTree deployments found"), final: true } });
-            } else {
-                let newState;
-                if (!this.state.origin.remote) {
-                    logDebug('check_empty: no current origin, detecting from os_list', client.os_list);
-                    const os = client.os_list[0];
-                    const origin = client.get_default_origin(os) || {};
-                    newState = {
-                        curtain: { state: null },
-                        os,
-                        origin: { remote: origin.remote, branch: origin.branch },
-                    };
-                    this.setState(newState);
-                }
-                this.updateBranches(this.state.origin.remote || newState.origin.remote);
-            }
-        };
-
-        const show_failure = ex => {
-            if (Array.isArray(ex) && ex.length >= 1) {
-                ex = ex[0];
-            }
-            let message = null;
-            let final = false;
-
-            if (ex.problem === "access-denied") {
-                message = _("Not authorized to update software on this system");
-            } else if (ex.problem === "not-found") {
-                message = _("OSTree is not available on this system");
-                final = true;
-            } else {
-                message = cockpit.message(ex);
-            }
-
-            this.setState({ curtain: { state: 'failed', failure: true, message, final } });
-            set_page_status(null);
-        };
-
-        client.addEventListener("connectionLost", (_event, ex) => show_failure(ex));
+        client.addEventListener("connectionLost", (_event, ex) => this.show_failure(ex));
         client.addEventListener("changed", () => this.forceUpdate());
+
+        this.connect_client();
+
+        this.refreshRemotes();
+    }
+
+    connect_client() {
+        this.setState({ curtain: { state: 'silent', failure: false, message: null, final: false } });
+        window.clearTimeout(this.connect_timeout);
+        this.connect_timeout = window.setTimeout(() => {
+            this.connect_timeout = null;
+            this.setState({ curtain: { state: 'connecting', failure: false, message: null } });
+        }, 1000);
 
         client.connect()
                 .then(() => {
-                    timeout = window.setTimeout(check_empty, 1000);
+                    window.clearTimeout(this.connect_timeout);
+                    this.connect_timeout = window.setTimeout(() => this.check_empty(), 1000);
 
                     /* notify overview card */
                     set_page_status({
@@ -795,11 +766,52 @@ class Application extends React.Component {
                     });
                 })
                 .catch(ex => {
-                    window.clearTimeout(timeout);
-                    show_failure(ex);
+                    window.clearTimeout(this.connect_timeout);
+                    this.connect_timeout = null;
+                    this.show_failure(ex);
                 });
+    }
 
-        this.refreshRemotes();
+    check_empty() {
+        window.clearTimeout(this.connect_timeout);
+        this.connect_timeout = null;
+        if (client.os_list && client.os_list.length === 0) {
+            this.setState({ curtain: { state: 'empty', failure: true, message: _("No OSTree deployments found"), final: true } });
+        } else {
+            let newState;
+            if (!this.state.origin.remote) {
+                logDebug('check_empty: no current origin, detecting from os_list', client.os_list);
+                const os = client.os_list[0];
+                const origin = client.get_default_origin(os) || {};
+                newState = {
+                    curtain: { state: null },
+                    os,
+                    origin: { remote: origin.remote, branch: origin.branch },
+                };
+                this.setState(newState);
+            }
+            this.updateBranches(this.state.origin.remote || newState.origin.remote);
+        }
+    }
+
+    show_failure(ex) {
+        if (Array.isArray(ex) && ex.length >= 1) {
+            ex = ex[0];
+        }
+        let message = null;
+        let final = false;
+
+        if (ex.problem === "access-denied") {
+            message = _("Not authorized to update software on this system");
+        } else if (ex.problem === "not-found") {
+            message = _("OSTree is not available on this system");
+            final = true;
+        } else {
+            message = cockpit.message(ex);
+        }
+
+        this.setState({ curtain: { state: 'failed', failure: true, message, final } });
+        set_page_status(null);
     }
 
     onChangeRemoteOrigin(remote) {
@@ -879,7 +891,7 @@ class Application extends React.Component {
         /* curtain: empty state pattern (connecting, errors) */
         const c = this.state.curtain;
         if (c.state)
-            return <Curtain state={c.state} failure={c.failure} message={c.message} reconnect={!c.final} />;
+            return <Curtain state={c.state} failure={c.failure} message={c.message} reconnect={!c.final} onReconnect={this.connect_client} />;
 
         /* TODO: support more than one OS */
 
