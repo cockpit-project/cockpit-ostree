@@ -151,7 +151,7 @@ def generate_new_commit(m, pkg_to_remove):
     rpm_args[-1] = ' '.join([f"{os.path.join('/home/admin', x)}.rpm"
                              for x in INSTALL_RPMS])
     # --nodigest to work around the "empty" package
-    m.execute("rpm -U --nodigest --oldpackage --root {0} --dbpath {1} --justdb {2}".format(*rpm_args))
+    m.execute("rpm -U --nodigest --oldpackage --nosignature --root {0} --dbpath {1} --justdb {2}".format(*rpm_args))
 
     # move /etc back to /usr/etc to
     m.execute(f"mv {rpm_etc} {usr_etc}")
