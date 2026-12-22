@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 18:00+0000\n"
+"POT-Creation-Date: 2026-12-17 08:55+0000\n"
 "PO-Revision-Date: 2026-12-05 03:18+0000\n"
 "Last-Translator: 김인수 <simmon@nplob.com>\n"
 "Language-Team: Korean <https://translate.fedoraproject.org/projects/cockpit/"
@@ -21,14 +21,6 @@ msgstr ""
 #: src/index.html:22 src/manifest.json:0
 msgid "Software updates"
 msgstr "소프트웨어 최신화"
-
-#: src/client.js:411
-msgid "$0 key ID"
-msgstr "$0 키 ID"
-
-#: src/client.js:504 src/client.js:568
-msgid "OS $0 not found"
-msgstr "OS $0 찾을 수 없습니다"
 
 #: src/repositoryModals.jsx:98 src/ostree.jsx:671
 msgid "Remove repository"
@@ -117,6 +109,18 @@ msgstr "분기"
 msgid "Rebase"
 msgstr "재구성"
 
+#: src/remotes.js:86
+msgid "No configuration data found"
+msgstr "설정 자료를 찾을 수 없습니다"
+
+#: src/client.js:411
+msgid "$0 key ID"
+msgstr "$0 키 ID"
+
+#: src/client.js:504 src/client.js:568
+msgid "OS $0 not found"
+msgstr "OS $0 찾을 수 없습니다"
+
 #: src/deploymentModals.jsx:67
 msgid "Clear cache and deployments"
 msgstr "캐쉬 및 배포 지우기"
@@ -171,10 +175,6 @@ msgstr "꾸러미의 대체 항목은 일반적으로 OS 제작에 포함되어 
 #: src/deploymentModals.jsx:193
 msgid "Reset to original state"
 msgstr "원래 상태로 재설정"
-
-#: src/remotes.js:86
-msgid "No configuration data found"
-msgstr "설정 자료를 찾을 수 없습니다"
 
 #: src/ostree.jsx:97 src/ostree.jsx:580
 msgid "System is up to date"

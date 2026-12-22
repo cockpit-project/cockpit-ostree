@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE_VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 18:00+0000\n"
+"POT-Creation-Date: 2026-12-17 08:55+0000\n"
 "PO-Revision-Date: 2026-05-21 10:00+0000\n"
 "Last-Translator: ButterflyOfFire "
 "<butterflyoffire@users.noreply.translate.fedoraproject.org>\n"
@@ -24,14 +24,6 @@ msgstr ""
 #: src/index.html:22 src/manifest.json:0
 msgid "Software updates"
 msgstr "Ileqman n useɣẓan"
-
-#: src/client.js:411
-msgid "$0 key ID"
-msgstr "Asulay n tsarut $0"
-
-#: src/client.js:504 src/client.js:568
-msgid "OS $0 not found"
-msgstr "Anagraw n wammud $0 ur yettwaf ara"
 
 #: src/repositoryModals.jsx:98 src/ostree.jsx:671
 msgid "Remove repository"
@@ -120,6 +112,18 @@ msgstr "Afurk"
 msgid "Rebase"
 msgstr "Alszadur"
 
+#: src/remotes.js:86
+msgid "No configuration data found"
+msgstr "Ulac isefka n twila yettwafen"
+
+#: src/client.js:411
+msgid "$0 key ID"
+msgstr "Asulay n tsarut $0"
+
+#: src/client.js:504 src/client.js:568
+msgid "OS $0 not found"
+msgstr "Anagraw n wammud $0 ur yettwaf ara"
+
 #: src/deploymentModals.jsx:67
 msgid "Clear cache and deployments"
 msgstr "Sfeḍ tazarkatut akked isrusuyen"
@@ -175,10 +179,6 @@ msgstr "Isemselsiyen n yikemmusen yewwi-d ddan-d deg Unagraw n Wammud"
 #: src/deploymentModals.jsx:193
 msgid "Reset to original state"
 msgstr "Ales awennez ɣer waddad aneṣli"
-
-#: src/remotes.js:86
-msgid "No configuration data found"
-msgstr "Ulac isefka n twila yettwafen"
 
 #: src/ostree.jsx:97 src/ostree.jsx:580
 msgid "System is up to date"
