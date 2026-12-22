@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE_VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 18:00+0000\n"
+"POT-Creation-Date: 2026-12-17 08:55+0000\n"
 "PO-Revision-Date: 2026-07-31 19:18+0000\n"
 "Last-Translator: Andrei Stepanov <adem4ik@gmail.com>\n"
 "Language-Team: Russian <https://translate.fedoraproject.org/projects/cockpit/"
@@ -24,14 +24,6 @@ msgstr ""
 #: src/index.html:22 src/manifest.json:0
 msgid "Software updates"
 msgstr "Обновления ПО"
-
-#: src/client.js:411
-msgid "$0 key ID"
-msgstr "ID ключа $0"
-
-#: src/client.js:504 src/client.js:568
-msgid "OS $0 not found"
-msgstr "ОС $0 не найдена"
 
 #: src/repositoryModals.jsx:98 src/ostree.jsx:671
 msgid "Remove repository"
@@ -120,6 +112,18 @@ msgstr "Ветка"
 msgid "Rebase"
 msgstr "Перебазировать"
 
+#: src/remotes.js:86
+msgid "No configuration data found"
+msgstr "Данные конфигурации не найдены"
+
+#: src/client.js:411
+msgid "$0 key ID"
+msgstr "ID ключа $0"
+
+#: src/client.js:504 src/client.js:568
+msgid "OS $0 not found"
+msgstr "ОС $0 не найдена"
+
 #: src/deploymentModals.jsx:67
 msgid "Clear cache and deployments"
 msgstr "Очистить кэш и развёртывания"
@@ -175,10 +179,6 @@ msgstr "Замены пакетов, обычно включённых в сбо
 #: src/deploymentModals.jsx:193
 msgid "Reset to original state"
 msgstr "Сбросить в исходное состояние"
-
-#: src/remotes.js:86
-msgid "No configuration data found"
-msgstr "Данные конфигурации не найдены"
 
 #: src/ostree.jsx:97 src/ostree.jsx:580
 msgid "System is up to date"
